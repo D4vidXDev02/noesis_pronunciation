@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,6 +47,16 @@
       color: #1a1a1a;
       letter-spacing: -0.3px;
     }
+
+    .logo-img {
+      width: 37px;
+      /* Ajusta el tamaño horizontal del logo */
+      height: auto;
+      /* Mantiene la proporción */
+      margin-right: 10px;
+      /* Espacio entre logo y texto */
+    }
+
 
     /* Main Content */
     .main-content {
@@ -204,13 +215,21 @@
       width: 48px;
       height: 48px;
     }
+
+    @media (max-width: 768px) {
+      .logo-img {
+        width: 45px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <!-- Header -->
   <header class="header">
     <div class="logo-container">
-      <div class="logo-icon"></div>
+      <!-- <div class="logo-icon"></div> -->
+      <img src="images/images.png" alt="Logo de PronouncePro" class="logo-img">
       <span class="logo-text">PronouncePro</span>
     </div>
   </header>
@@ -231,7 +250,8 @@
         <a href="usuarios.html" class="card">
           <span class="card-icon student-icon">
             <svg class="graduation-cap" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+              <path
+                d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" />
             </svg>
           </span>
           <h2 class="card-title">Entrar como Estudiante</h2>
@@ -242,7 +262,8 @@
         <a href="docentes.html" class="card">
           <span class="card-icon teacher-icon">
             <svg class="presentation" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zm-5-6l-7 4V7z"/>
+              <path
+                d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zm-5-6l-7 4V7z" />
             </svg>
           </span>
           <h2 class="card-title">Entrar como Docente</h2>
@@ -252,4 +273,5 @@
     </div>
   </main>
 </body>
+
 </html>
