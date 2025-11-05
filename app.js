@@ -4,7 +4,7 @@
 
 // const API_URL = "https://supermediocre-overspeedily-eugena.ngrok-free.dev"; // Cambia si tu backend usa otro puerto
 // const API_URL = "https://mineral-kenny-clip-arkansas.trycloudflare.com"; // Cambia si tu backend usa otro puerto
-const API_URL = "https://nodes-stolen-hostel-pot.trycloudflare.com"; // Cambia si tu backend usa otro puerto
+const API_URL = "https://internal-iii-either-blank.trycloudflare.com"; // Cambia si tu backend usa otro puerto
 
 // ===========================================
 // === FUNCIONES GENERALES PARA EL FRONTEND ===
@@ -158,4 +158,12 @@ async function verificarConexion() {
   }
 }
 
+
+// --- Actualizar username docente (solo localStorage) ---
+function actualizarUsernameDocente(newUsername) {
+  localStorage.setItem("docente_username", newUsername);
+  return Promise.resolve({ username: newUsername, message: "Actualizado localmente" });
+}
+
 verificarConexion();
+

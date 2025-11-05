@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -50,6 +51,15 @@
       width: 28px;
       height: 28px;
       fill: white;
+    }
+
+    .logo-img {
+      width: 37px;
+      /* Ajusta el tamaño horizontal del logo */
+      height: auto;
+      /* Mantiene la proporción */
+      margin-right: 10px;
+      /* Espacio entre logo y texto */
     }
 
     .logo-text {
@@ -263,7 +273,6 @@
       border: 1px solid #BFDBFE;
     }
 
-    /* PANEL PRINCIPAL */
     #panelSection {
       display: none;
       background: #F8F9FA;
@@ -321,23 +330,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       cursor: pointer;
       transition: all 0.2s ease;
       position: relative;
+      font-size: 16px;
+      font-weight: 600;
+      color: #6B7280;
     }
 
     .user-avatar:hover {
       box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.2);
     }
 
-    .user-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* Dropdown del usuario */
     .user-dropdown {
       position: absolute;
       top: 60px;
@@ -436,25 +440,6 @@
       flex-shrink: 0;
     }
 
-    .practices-full-width {
-      width: 100%;
-      margin-top: 24px;
-    }
-
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .panel-title {
-      font-size: 24px;
-      font-weight: 700;
-      color: #1a1a1a;
-    }
-
-    /* LISTA DE ESTUDIANTES */
     .students-card {
       background: white;
       border-radius: 12px;
@@ -534,7 +519,6 @@
       background: #F9FAFB;
     }
 
-    /* RANKING TOP 5 */
     .ranking-card {
       background: white;
       border-radius: 12px;
@@ -563,13 +547,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-    }
-
-    .rank-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      font-size: 20px;
+      font-weight: 700;
+      color: #6B7280;
     }
 
     .rank-info {
@@ -609,12 +589,6 @@
       color: #D97706;
     }
 
-    .medal-icon {
-      width: 24px;
-      height: 24px;
-    }
-
-    /* HISTORIAL DE PRÁCTICAS */
     .practices-full-width {
       max-width: 1400px;
       margin: 0 auto;
@@ -647,12 +621,29 @@
       letter-spacing: 0.5px;
     }
 
-    .practices-table th:nth-child(1) { width: 12%; }
-    .practices-table th:nth-child(2) { width: 13%; }
-    .practices-table th:nth-child(3) { width: 30%; }
-    .practices-table th:nth-child(4) { width: 10%; }
-    .practices-table th:nth-child(5) { width: 25%; }
-    .practices-table th:nth-child(6) { width: 10%; }
+    .practices-table th:nth-child(1) {
+      width: 12%;
+    }
+
+    .practices-table th:nth-child(2) {
+      width: 13%;
+    }
+
+    .practices-table th:nth-child(3) {
+      width: 30%;
+    }
+
+    .practices-table th:nth-child(4) {
+      width: 10%;
+    }
+
+    .practices-table th:nth-child(5) {
+      width: 25%;
+    }
+
+    .practices-table th:nth-child(6) {
+      width: 10%;
+    }
 
     .practices-table td {
       padding: 16px 8px;
@@ -691,7 +682,13 @@
       color: #991B1B;
     }
 
-    .play-btn {
+    .audio-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .play-btn,
+    .pause-btn {
       width: 32px;
       height: 32px;
       border-radius: 50%;
@@ -704,17 +701,22 @@
       transition: all 0.2s ease;
     }
 
-    .play-btn:hover {
+    .play-btn:hover,
+    .pause-btn:hover {
       background: #BFDBFE;
     }
 
-    .play-btn svg {
+    .play-btn svg,
+    .pause-btn svg {
       width: 14px;
       height: 14px;
       fill: #1E40AF;
     }
 
-    /* Modal de edición */
+    .pause-btn {
+      display: none;
+    }
+
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -784,29 +786,19 @@
         padding: 20px;
       }
 
-      .panel-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
-
       .user-dropdown {
         right: 20px;
       }
     }
   </style>
 </head>
+
 <body>
   <div id="alertBox"></div>
 
-  <!-- =================== LOGIN =================== -->
   <div id="loginSection" class="auth-container">
     <div class="logo-section">
-      <div class="logo-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
-        </svg>
-      </div>
+      <img src="images/images.png" alt="Logo de PronouncePro" class="logo-img">
       <div class="logo-text">PronouncePro</div>
     </div>
 
@@ -818,28 +810,17 @@
     <form id="loginForm">
       <div class="form-group">
         <label class="form-label" for="loginEmail">Email</label>
-        <input 
-          type="email" 
-          id="loginEmail" 
-          class="form-input" 
-          placeholder="Enter your email address"
-          required
-        />
+        <input type="email" id="loginEmail" class="form-input" placeholder="Enter your email address" required />
       </div>
 
       <div class="form-group">
         <label class="form-label" for="loginPassword">Password</label>
         <div class="input-wrapper">
-          <input 
-            type="password" 
-            id="loginPassword" 
-            class="form-input" 
-            placeholder="Enter your password"
-            required
-          />
+          <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required />
           <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
             <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+              <path
+                d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
             </svg>
           </button>
         </div>
@@ -857,8 +838,12 @@
     </div>
   </div>
 
-  <!-- =================== SIGNUP =================== -->
   <div id="signupSection" class="auth-container hidden">
+    <div class="logo-section">
+      <img src="images/images.png" alt="Logo de PronouncePro" class="logo-img">
+      <div class="logo-text">PronouncePro</div>
+    </div>
+
     <div class="welcome-section">
       <h1 class="welcome-title">Crea tu cuenta de docente</h1>
       <p class="welcome-subtitle">Únete a nuestra comunidad y ayuda a tus estudiantes.</p>
@@ -867,39 +852,23 @@
     <form id="signupForm">
       <div class="form-group">
         <label class="form-label" for="registerNombre">Nombre Completo</label>
-        <input 
-          type="text" 
-          id="registerNombre" 
-          class="form-input" 
-          placeholder="Introduce tu nombre completo"
-          required
-        />
+        <input type="text" id="registerNombre" class="form-input" placeholder="Introduce tu nombre completo" required />
       </div>
 
       <div class="form-group">
         <label class="form-label" for="registerEmail">Correo Electrónico</label>
-        <input 
-          type="email" 
-          id="registerEmail" 
-          class="form-input" 
-          placeholder="tu.correo@ejemplo.com"
-          required
-        />
+        <input type="email" id="registerEmail" class="form-input" placeholder="tu.correo@ejemplo.com" required />
       </div>
 
       <div class="form-group">
         <label class="form-label" for="registerPassword">Contraseña</label>
         <div class="input-wrapper">
-          <input 
-            type="password" 
-            id="registerPassword" 
-            class="form-input" 
-            placeholder="Crea una contraseña segura"
-            required
-          />
+          <input type="password" id="registerPassword" class="form-input" placeholder="Crea una contraseña segura"
+            required />
           <button type="button" class="password-toggle" onclick="togglePassword('registerPassword')">
             <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+              <path
+                d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
             </svg>
           </button>
         </div>
@@ -913,28 +882,25 @@
     </div>
   </div>
 
-  <!-- =================== PANEL PRINCIPAL =================== -->
   <div id="panelSection">
     <header class="dashboard-header">
       <div class="dashboard-logo">
-        <div class="dashboard-logo-icon"></div>
+        <img src="images/images.png" alt="Logo de PronouncePro" class="logo-img">
         <span class="dashboard-logo-text">Panel Docente – PronouncePro</span>
       </div>
       <div class="dashboard-user">
         <div class="notification-icon">
           <svg viewBox="0 0 24 24">
-            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            <path
+              d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
           </svg>
         </div>
-        <div class="user-avatar" onclick="toggleUserDropdown()">
-          <svg viewBox="0 0 24 24" fill="#9CA3AF" width="24" height="24">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
-          </svg>
-        </div>
+        <div class="user-avatar" onclick="toggleUserDropdown()" id="headerUserAvatar">?</div>
       </div>
     </header>
 
-    <!-- Dropdown del usuario -->
+
+
     <div class="user-dropdown" id="userDropdown">
       <div class="dropdown-header">
         <div style="font-weight: 600; color: #1a1a1a;" id="userDisplayName">Docente</div>
@@ -942,13 +908,15 @@
       </div>
       <div class="dropdown-item" onclick="openEditProfileModal()">
         <svg viewBox="0 0 24 24">
-          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+          <path
+            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
         </svg>
         Editar perfil
       </div>
       <div class="dropdown-item danger" onclick="logout()">
         <svg viewBox="0 0 24 24">
-          <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+          <path
+            d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" />
         </svg>
         Cerrar sesión
       </div>
@@ -956,17 +924,17 @@
 
     <div class="dashboard-content">
       <div class="main-content">
-        <!-- Lista de Estudiantes -->
         <div class="students-card">
           <div class="card-header">
             <h3 class="card-title">Lista de Estudiantes</h3>
           </div>
-          
+
           <div class="search-box">
             <svg class="search-icon" viewBox="0 0 24 24">
-              <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+              <path
+                d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
             </svg>
-            <input type="text" id="inputBuscar" placeholder="Buscar por nombre o correo..." />
+            <input type="text" id="inputBuscar" placeholder="Buscar por correo..." />
           </div>
 
           <div id="tablaUsuarios">
@@ -978,20 +946,21 @@
                 </tr>
               </thead>
               <tbody id="usuariosBody">
-                <tr><td colspan="2" style="text-align:center;color:#9CA3AF;padding:32px;">Cargando estudiantes...</td></tr>
+                <tr>
+                  <td colspan="2" style="text-align:center;color:#9CA3AF;padding:32px;">Cargando estudiantes...</td>
+                </tr>
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- Ranking Top 5 (Sidebar) -->
       <div class="sidebar-content">
         <div class="ranking-card" id="tablaTop5">
           <div class="card-header">
             <h3 class="card-title">Ranking: Top 5</h3>
           </div>
-          
+
           <div id="top5Body">
             <div style="text-align:center;color:#9CA3AF;padding:32px;">Cargando ranking...</div>
           </div>
@@ -999,13 +968,12 @@
       </div>
     </div>
 
-    <!-- Historial de Prácticas (Full Width Below) -->
     <div class="practices-full-width">
       <div class="practices-card" id="tablaPracticas" style="display:none;">
         <div class="card-header">
           <h3 class="card-title">Historial de Prácticas Recientes</h3>
         </div>
-          
+
         <table class="practices-table">
           <thead>
             <tr>
@@ -1018,41 +986,31 @@
             </tr>
           </thead>
           <tbody id="practicasBody">
-            <tr><td colspan="6" style="text-align:center;color:#9CA3AF;padding:32px;">No hay prácticas disponibles</td></tr>
+            <tr>
+              <td colspan="6" style="text-align:center;color:#9CA3AF;padding:32px;">No hay prácticas disponibles</td>
+            </tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- Modal de edición de perfil -->
   <div class="modal-overlay" id="editProfileModal">
     <div class="modal-content">
       <div class="modal-header">
         <h2 class="modal-title">Editar Perfil</h2>
       </div>
-      
+
       <form id="editProfileForm">
         <div class="form-group">
           <label class="form-label" for="editUsername">Nombre de Usuario</label>
-          <input 
-            type="text" 
-            id="editUsername" 
-            class="form-input" 
-            placeholder="Ingrese su nombre de usuario"
-            required
-          />
+          <input type="text" id="editUsername" class="form-input" placeholder="Ingrese su nombre de usuario" required />
         </div>
 
         <div class="form-group">
           <label class="form-label" for="editEmail">Correo Electrónico</label>
-          <input 
-            type="email" 
-            id="editEmail" 
-            class="form-input" 
-            disabled
-            style="background: #F3F4F6; cursor: not-allowed;"
-          />
+          <input type="email" id="editEmail" class="form-input" disabled
+            style="background: #F3F4F6; cursor: not-allowed;" />
           <small style="color: #6B7280; font-size: 12px; margin-top: 4px; display: block;">
             El correo electrónico no puede ser modificado
           </small>
@@ -1067,11 +1025,14 @@
   </div>
 
   <script>
-    const API_URL = "https://nodes-stolen-hostel-pot.trycloudflare.com";
-    
+    const API_URL = "https://internal-iii-either-blank.trycloudflare.com";
+
     let currentUserEmail = "";
+    let currentUserName = "";
     let allPractices = [];
-    
+    let currentAudio = null;
+    let currentAudioIndex = null;
+
     async function postData(endpoint, data) {
       const response = await fetch(`${API_URL}${endpoint}`, {
         method: "POST",
@@ -1147,11 +1108,25 @@
       dropdown.classList.remove("active");
     }
 
+    function getInitials(name) {
+      if (!name) return "?";
+      const parts = name.trim().split(" ");
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      return name[0].toUpperCase();
+    }
+
+    function updateUserAvatar(name) {
+      const avatar = document.getElementById("headerUserAvatar");
+      const initials = getInitials(name);
+      avatar.textContent = initials;
+    }
+
     function openEditProfileModal() {
       closeUserDropdown();
       const session = getSession();
-      
-      // Cargar datos del usuario actual
+
       getData(`/docentes/email/${encodeURIComponent(session.email)}`)
         .then(data => {
           document.getElementById("editUsername").value = data.username || "";
@@ -1161,7 +1136,7 @@
           console.error("Error al cargar datos del docente:", err);
           document.getElementById("editEmail").value = session.email;
         });
-      
+
       document.getElementById("editProfileModal").classList.add("active");
     }
 
@@ -1169,19 +1144,17 @@
       document.getElementById("editProfileModal").classList.remove("active");
     }
 
-    // Cerrar dropdown al hacer clic fuera
     document.addEventListener("click", (e) => {
       const dropdown = document.getElementById("userDropdown");
       const avatar = document.querySelector(".user-avatar");
-      
-      if (dropdown.classList.contains("active") && 
-          !dropdown.contains(e.target) && 
-          !avatar.contains(e.target)) {
+
+      if (dropdown.classList.contains("active") &&
+        !dropdown.contains(e.target) &&
+        !avatar.contains(e.target)) {
         closeUserDropdown();
       }
     });
 
-    // Cerrar modal al hacer clic fuera
     document.getElementById("editProfileModal").addEventListener("click", (e) => {
       if (e.target.id === "editProfileModal") {
         closeEditProfileModal();
@@ -1192,25 +1165,27 @@
       e.preventDefault();
       const email = document.getElementById("loginEmail").value.trim();
       const password = document.getElementById("loginPassword").value.trim();
-      
+
       try {
         await postData("/docentes/login", { email, password });
         showAlert("Login exitoso ✅", "success");
         saveSession("docente", email);
         currentUserEmail = email;
-        
-        // Actualizar información del usuario en el dropdown
+
         document.getElementById("userDisplayEmail").textContent = email;
-        
-        // Cargar nombre del usuario
+
         getData(`/docentes/email/${encodeURIComponent(email)}`)
           .then(data => {
-            document.getElementById("userDisplayName").textContent = data.username || "Docente";
+            const username = data.username || "Docente";
+            currentUserName = username;
+            document.getElementById("userDisplayName").textContent = username;
+            updateUserAvatar(username);
           })
           .catch(() => {
             document.getElementById("userDisplayName").textContent = "Docente";
+            updateUserAvatar("Docente");
           });
-        
+
         document.getElementById("loginSection").classList.add("hidden");
         document.getElementById("panelSection").classList.add("active");
         cargarDatosIniciales();
@@ -1224,7 +1199,7 @@
       const nombre = document.getElementById("registerNombre").value.trim();
       const email = document.getElementById("registerEmail").value.trim();
       const password = document.getElementById("registerPassword").value.trim();
-      
+
       try {
         await postData("/docentes/registro", { username: nombre, email, password });
         showAlert("Docente registrado ✅", "success");
@@ -1234,27 +1209,40 @@
       }
     };
 
+    async function actualizarUsernameDocente(newUsername) {
+      const session = getSession();
+      if (!session.email) {
+        throw new Error("No hay sesión activa");
+      }
+
+      return await putData(`/docentes/${encodeURIComponent(session.email)}/perfil`, {
+        username: newUsername
+      });
+    }
+
     document.getElementById("editProfileForm").onsubmit = async (e) => {
       e.preventDefault();
-      const session = getSession();
       const newUsername = document.getElementById("editUsername").value.trim();
-      
+
       if (!newUsername) {
         showAlert("El nombre de usuario no puede estar vacío", "error");
         return;
       }
-      
+
       try {
-        await putData(`/docentes/${encodeURIComponent(session.email)}`, {
-          username: newUsername
-        });
-        
-        showAlert("Perfil actualizado exitosamente ✅", "success");
-        document.getElementById("userDisplayName").textContent = newUsername;
-        closeEditProfileModal();
+        const updatedDocente = await actualizarUsernameDocente(newUsername);
+
+        showAlert("✅ Perfil actualizado exitosamente", "success");
+
+        // Actualizar la UI con el nuevo username
+        currentUserName = updatedDocente.username;
+        document.getElementById("userDisplayName").textContent = updatedDocente.username;
+        updateUserAvatar(updatedDocente.username);
+
+        setTimeout(() => closeEditProfileModal(), 500);
       } catch (err) {
-        showAlert("Error al actualizar perfil", "error");
-        console.error("Error:", err);
+        console.error("Error al actualizar perfil:", err);
+        showAlert("❌ Error al actualizar perfil: " + (err.message || "Intente nuevamente"), "error");
       }
     };
 
@@ -1263,16 +1251,19 @@
       if (session.role === "docente" && session.email) {
         currentUserEmail = session.email;
         document.getElementById("userDisplayEmail").textContent = session.email;
-        
-        // Cargar nombre del usuario
+
         getData(`/docentes/email/${encodeURIComponent(session.email)}`)
           .then(data => {
-            document.getElementById("userDisplayName").textContent = data.username || "Docente";
+            const username = data.username || "Docente";
+            currentUserName = username;
+            document.getElementById("userDisplayName").textContent = username;
+            updateUserAvatar(username);
           })
           .catch(() => {
             document.getElementById("userDisplayName").textContent = "Docente";
+            updateUserAvatar("Docente");
           });
-        
+
         document.getElementById("loginSection").classList.add("hidden");
         document.getElementById("panelSection").classList.add("active");
         cargarDatosIniciales();
@@ -1291,7 +1282,7 @@
         const data = await getData(`/docentes/${docenteId}/estudiantes`);
         const usuariosBody = document.getElementById("usuariosBody");
         usuariosBody.innerHTML = "";
-        
+
         if (!Array.isArray(data) || data.length === 0) {
           usuariosBody.innerHTML = `<tr><td colspan="2" style="text-align:center;color:#9CA3AF;padding:32px;">No hay estudiantes registrados</td></tr>`;
         } else {
@@ -1309,24 +1300,19 @@
         const data = await getData(`/docentes/${docenteId}/top-5-estudiantes`);
         const top5Body = document.getElementById("top5Body");
         top5Body.innerHTML = "";
-        
+
         if (!Array.isArray(data) || data.length === 0) {
           top5Body.innerHTML = `<div style="text-align:center;color:#9CA3AF;padding:32px;">No hay datos disponibles</div>`;
         } else {
           const medals = ['🥇', '🥈', '🥉', '#4', '#5'];
           const badgeClasses = ['gold', 'silver', 'bronze', '', ''];
-          
+
           data.forEach((u, i) => {
-            const avatarUrl = u.avatar || '';
-            const avatarContent = avatarUrl 
-              ? `<img src="${avatarUrl}" alt="${u.username}">` 
-              : `<svg viewBox="0 0 24 24" fill="#9CA3AF" width="32" height="32">
-                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
-                 </svg>`;
-            
+            const initials = getInitials(u.username);
+
             top5Body.innerHTML += `
               <div class="ranking-item">
-                <div class="rank-avatar">${avatarContent}</div>
+                <div class="rank-avatar">${initials}</div>
                 <div class="rank-info">
                   <div class="rank-name">${u.username || ""}</div>
                   <div class="rank-score">${u.puntaje_promedio !== undefined ? u.puntaje_promedio.toFixed(0) + "%" : "0%"} Promedio</div>
@@ -1348,7 +1334,7 @@
         const usuarios = await getData("/usuarios");
         const practicasBody = document.getElementById("practicasBody");
         practicasBody.innerHTML = "";
-        
+
         if (!Array.isArray(usuarios) || usuarios.length === 0) {
           practicasBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9CA3AF;padding:32px;">No hay prácticas disponibles</td></tr>`;
           document.getElementById("tablaPracticas").style.display = "block";
@@ -1363,7 +1349,7 @@
 
         const resultados = await Promise.all(historialPromises);
         allPractices = [];
-        
+
         resultados.forEach(block => {
           block.hist.forEach(entry => {
             allPractices.push({
@@ -1378,7 +1364,7 @@
         });
 
         renderPractices(allPractices);
-        
+
         const tablaPracticas = document.getElementById("tablaPracticas");
         tablaPracticas.style.display = "block";
         showAlert("Prácticas cargadas ✅", "success");
@@ -1390,24 +1376,29 @@
     function renderPractices(practices) {
       const practicasBody = document.getElementById("practicasBody");
       practicasBody.innerHTML = "";
-      
+
       if (practices.length === 0) {
         practicasBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9CA3AF;padding:32px;">No se encontraron prácticas</td></tr>`;
         return;
       }
-      
-      practices.forEach(practice => {
+
+      practices.forEach((practice, index) => {
         const puntaje = practice.puntaje;
         let scoreClass = 'low';
         if (puntaje >= 90) scoreClass = 'high';
         else if (puntaje >= 70) scoreClass = 'medium';
-        
-        const audioBtn = practice.audio_url 
-          ? `<button class="play-btn" onclick="playAudio('${API_URL}${practice.audio_url}')">
-               <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-             </button>` 
+
+        const audioBtn = practice.audio_url
+          ? `<div class="audio-controls">
+               <button class="play-btn" id="play-${index}" onclick="playAudio('${API_URL}${practice.audio_url}', ${index})">
+                 <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+               </button>
+               <button class="pause-btn" id="pause-${index}" onclick="pauseAudio(${index})">
+                 <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+               </button>
+             </div>`
           : "—";
-        
+
         practicasBody.innerHTML += `<tr>
           <td>${practice.email}</td>
           <td>${practice.tema}</td>
@@ -1421,7 +1412,7 @@
 
     document.getElementById("inputBuscar").addEventListener("keyup", async (e) => {
       const query = e.target.value.trim().toLowerCase();
-      
+
       if (!query) {
         await cargarEstudiantes();
         renderPractices(allPractices);
@@ -1429,7 +1420,6 @@
       }
 
       try {
-        // Buscar estudiantes
         const estudiantes = await getData(`/docentes/${docenteId}/buscar-estudiante?query=${encodeURIComponent(query)}`);
         const usuariosBody = document.getElementById("usuariosBody");
         usuariosBody.innerHTML = "";
@@ -1441,24 +1431,53 @@
             usuariosBody.innerHTML += `<tr><td>${u.username || ""}</td><td>${u.email || ""}</td></tr>`;
           });
         }
-        
-        // Filtrar prácticas por el estudiante buscado
+
         const filteredPractices = allPractices.filter(practice => {
           return practice.email.toLowerCase().includes(query);
         });
-        
+
         renderPractices(filteredPractices);
-        
+
       } catch (err) {
         console.error("Error al buscar:", err);
       }
     });
 
-    function playAudio(url) {
-      const audio = new Audio(url);
-      audio.play().catch(err => {
+    function playAudio(url, index) {
+      if (currentAudio && currentAudioIndex !== null) {
+        currentAudio.pause();
+        document.getElementById(`play-${currentAudioIndex}`).style.display = 'flex';
+        document.getElementById(`pause-${currentAudioIndex}`).style.display = 'none';
+      }
+
+      currentAudio = new Audio(url);
+      currentAudioIndex = index;
+
+      currentAudio.play().catch(err => {
         showAlert("Error al reproducir audio", "error");
+        console.error("Error:", err);
       });
+
+      document.getElementById(`play-${index}`).style.display = 'none';
+      document.getElementById(`pause-${index}`).style.display = 'flex';
+
+      currentAudio.onended = () => {
+        document.getElementById(`play-${index}`).style.display = 'flex';
+        document.getElementById(`pause-${index}`).style.display = 'none';
+        currentAudio = null;
+        currentAudioIndex = null;
+      };
+    }
+
+    function pauseAudio(index) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+        currentAudioIndex = null;
+      }
+
+      document.getElementById(`play-${index}`).style.display = 'flex';
+      document.getElementById(`pause-${index}`).style.display = 'none';
     }
 
     setTimeout(() => {
@@ -1466,4 +1485,5 @@
     }, 2000);
   </script>
 </body>
+
 </html>
